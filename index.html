@@ -1,0 +1,602 @@
+Index · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GN-SEC by GlennCo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #0d0d0d;
+      --card: #111111;
+      --border: #1f1f1f;
+      --green: #1D9E75;
+      --green-dim: #0f3d2a;
+      --green-glow: rgba(29,158,117,0.08);
+      --red: #9E1D1D;
+      --blue: #1D6E9E;
+      --text: #e0e0e0;
+      --text-sec: #888888;
+      --text-dim: #444444;
+      --mono: 'Courier New', Courier, monospace;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      background: rgba(10,10,10,0.92);
+      border-bottom: 0.5px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+ 
+    .nav-brand { font-size: 14px; color: var(--text); letter-spacing: 0.05em; }
+    .nav-brand span { color: var(--green); }
+ 
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 12px; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green); }
+ 
+    .nav-status { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-dim); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+ 
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+ 
+    .hero-eyebrow {
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+ 
+    .hero-title {
+      font-size: clamp(56px, 10vw, 100px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+ 
+    .hero-title .accent { color: var(--green); }
+ 
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-sec);
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+ 
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+ 
+    .tag {
+      font-size: 11px;
+      padding: 4px 12px;
+      border: 0.5px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+ 
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+ 
+    .btn-primary {
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 0.65rem 1.5rem;
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+ 
+    .btn-secondary {
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 0.65rem 1.5rem;
+      background: transparent;
+      color: var(--text-sec);
+      border: 0.5px solid var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+ 
+    /* ── TERMINAL ANIMATION ── */
+    .hero-terminal {
+      margin-top: 3rem;
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 1.25rem 1.5rem;
+      max-width: 600px;
+      font-size: 13px;
+    }
+ 
+    .term-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+    .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .term-dot.r { background: #FF5F57; }
+    .term-dot.y { background: #FFBD2E; }
+    .term-dot.g { background: #28CA42; }
+ 
+    .term-line { color: var(--text-sec); line-height: 2; }
+    .term-line .g { color: var(--green); }
+    .term-line .w { color: var(--text); }
+    .term-line .d { color: var(--text-dim); }
+    .cursor { display: inline-block; width: 8px; height: 14px; background: var(--green); animation: blink 1s infinite; vertical-align: middle; }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+ 
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+ 
+    .section-label {
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+ 
+    .section-title {
+      font-size: clamp(24px, 4vw, 40px);
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+ 
+    .section-body {
+      font-size: 14px;
+      color: var(--text-sec);
+      max-width: 640px;
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+    }
+ 
+    /* ── PROBLEM ── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+ 
+    .problem-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 1.25rem;
+    }
+ 
+    .problem-card-label {
+      font-size: 10px;
+      color: var(--red);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+ 
+    .problem-card p { font-size: 13px; color: var(--text-sec); line-height: 1.8; }
+ 
+    /* ── TOOLS ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+ 
+    .tool-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      transition: border-color 0.2s;
+    }
+    .tool-card:hover { border-color: var(--green); }
+ 
+    .tool-card-type {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .tool-card-type.red { color: var(--red); }
+    .tool-card-type.blue { color: var(--green); }
+    .tool-card-type.ai { color: var(--blue); }
+ 
+    .tool-card-name { font-size: 13px; color: var(--text); margin-bottom: 0.3rem; }
+    .tool-card-desc { font-size: 11px; color: var(--text-dim); line-height: 1.6; }
+ 
+    /* ── WHY ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+ 
+    .why-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+    }
+ 
+    .why-q { font-size: 13px; color: var(--green); margin-bottom: 0.75rem; font-weight: 700; }
+    .why-a { font-size: 13px; color: var(--text-sec); line-height: 1.8; }
+ 
+    /* ── STACK ── */
+    .stack-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+ 
+    .stack-label {
+      font-size: 10px;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      min-width: 100px;
+    }
+ 
+    .stack-detail { font-size: 12px; color: var(--text-sec); }
+ 
+    /* ── DOWNLOAD ── */
+    .download-box {
+      background: var(--green-glow);
+      border: 0.5px solid var(--green);
+      border-radius: 4px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+ 
+    .download-box h2 { font-size: 28px; color: var(--text); margin-bottom: 0.75rem; }
+    .download-box p { font-size: 13px; color: var(--text-sec); margin-bottom: 1.5rem; line-height: 1.8; }
+ 
+    .download-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      text-align: left;
+    }
+ 
+    .download-step {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.6rem 1rem;
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+ 
+    .download-step .step-num { color: var(--green); margin-right: 0.5rem; }
+    .download-step code { color: var(--text); }
+ 
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+ 
+    footer a { color: var(--text-dim); text-decoration: none; }
+    footer a:hover { color: var(--green); }
+ 
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 0.5px solid var(--border); max-width: 1100px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span>// GN-SEC</span> &nbsp;by GlennCo</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#why">Why GN-SEC</a></li>
+    <li><a href="#download">Download</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    system online
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<div style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+  <div class="hero">
+    <div class="hero-eyebrow">// GlennCo &nbsp;·&nbsp; Open Source &nbsp;·&nbsp; Fully Offline</div>
+    <h1 class="hero-title">GN<span class="accent">-</span>SEC</h1>
+    <p class="hero-sub">
+      A cybersecurity research platform built from scratch — so you understand every tool, not just how to run it. 17 tools, local AI, custom hardware. Nothing borrowed.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">PYTHON + C</span>
+      <span class="tag">RASPBERRY PI 400</span>
+      <span class="tag">KALI LINUX</span>
+      <span class="tag">LOCAL AI (BRG)</span>
+      <span class="tag">FULLY OFFLINE</span>
+      <span class="tag">$150 HARDWARE</span>
+      <span class="tag">OPEN SOURCE</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#download" class="btn-primary">▶ Download GN-SEC</a>
+      <a href="https://github.com/gelnn763/GN-SEC" target="_blank" class="btn-secondary">GitHub →</a>
+    </div>
+ 
+    <div class="hero-terminal">
+      <div class="term-bar">
+        <div class="term-dot r"></div>
+        <div class="term-dot y"></div>
+        <div class="term-dot g"></div>
+      </div>
+      <div class="term-line"><span class="g">$</span> <span class="w">./start.sh</span></div>
+      <div class="term-line"><span class="d">[*] starting GN-SEC by GlennCo...</span></div>
+      <div class="term-line"><span class="d">[*] loading 17 tools...</span></div>
+      <div class="term-line"><span class="g">[+] BRG online — dolphin-mistral via Ollama</span></div>
+      <div class="term-line"><span class="g">[+] dashboard running on http://localhost:5000</span></div>
+      <div class="term-line"><span class="g">[+] system ready.</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</div>
+ 
+<hr class="divider" />
+ 
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label">[01] The Problem</div>
+  <h2 class="section-title">Cybersecurity education has a depth problem.</h2>
+  <p class="section-body">
+    Every resource teaches you to run tools. Almost none teach you what those tools are actually doing. You can follow a tutorial, run a scan, get results — and still have no idea what a socket is, why threading matters, or what a packet actually looks like. That surface-level understanding breaks the moment a real scenario doesn't match the tutorial.
+  </p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-card-label">USE, DON'T UNDERSTAND</div>
+      <p>Students learn to operate Nmap, Burp Suite, and Metasploit without understanding what they're doing underneath. The tool works — the understanding isn't there.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-label">SOMEONE ELSE'S PLATFORM</div>
+      <p>TryHackMe, HackTheBox, Coursera — all teach you on infrastructure you don't own. When the subscription ends, you have nothing. When the lab resets, your work disappears.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-label">SHALLOW KNOWLEDGE BREAKS</div>
+      <p>When something doesn't match the tutorial, you're stuck. Real scenarios never match tutorials. Deep understanding is the only thing that transfers.</p>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-label">[02] The Toolbox</div>
+  <h2 class="section-title">17 tools. Every line written from scratch.</h2>
+  <p class="section-body">
+    No Nmap. No Metasploit. No borrowed frameworks. Every tool in GN-SEC was built line by line — which means every tool can be read, understood, modified, and extended by anyone who clones the repo.
+  </p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Port Scanner</div>
+      <div class="tool-card-desc">Scans a range of ports on a target IP using raw sockets and threading. Teaches: sockets, TCP, concurrency.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Subdomain Enumerator</div>
+      <div class="tool-card-desc">Discovers subdomains via DNS lookups against a wordlist. Teaches: DNS resolution, threading.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Directory Enumerator</div>
+      <div class="tool-card-desc">Finds hidden paths on web targets using HTTP requests. Teaches: HTTP, status codes, threading.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Vulnerability Scanner</div>
+      <div class="tool-card-desc">Grabs service banners and checks against known CVEs. Teaches: banner grabbing, CVE research.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Web Fuzzer</div>
+      <div class="tool-card-desc">Sends injection payloads to web endpoints. Teaches: SQLi, XSS, path traversal, command injection.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Payload Encoder</div>
+      <div class="tool-card-desc">Encodes payloads via Base64 and XOR to evade basic detection. Teaches: encoding, obfuscation.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">Wordlist Generator</div>
+      <div class="tool-card-desc">Generates targeted wordlists from base words using mutations and leet speak. Teaches: password patterns.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM</div>
+      <div class="tool-card-name">HTTP Header Analyzer</div>
+      <div class="tool-card-desc">Checks a target's security headers for misconfigurations. Teaches: HTTP headers, web security baseline.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM · C</div>
+      <div class="tool-card-name">Hash Cracker</div>
+      <div class="tool-card-desc">Cracks MD5, SHA1, SHA256 hashes via dictionary attack in C. Teaches: hashing, why C beats Python for speed.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type red">RED TEAM · C</div>
+      <div class="tool-card-name">Packet Crafter</div>
+      <div class="tool-card-desc">Crafts and sends custom TCP/ICMP packets using raw sockets. Teaches: network protocols at the byte level.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type blue">BLUE TEAM</div>
+      <div class="tool-card-name">Network Traffic Monitor</div>
+      <div class="tool-card-desc">Captures live packets and flags suspicious traffic using Scapy. Teaches: packet analysis, network monitoring.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type blue">BLUE TEAM</div>
+      <div class="tool-card-name">Log Analyzer</div>
+      <div class="tool-card-desc">Parses system and auth logs for failed logins and suspicious activity. Teaches: log forensics.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type blue">BLUE TEAM</div>
+      <div class="tool-card-name">File Integrity Checker</div>
+      <div class="tool-card-desc">Hashes a directory and detects unauthorized changes. Teaches: cryptographic hashing, tamper detection.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type blue">BLUE TEAM</div>
+      <div class="tool-card-name">Hash Identifier + Cracker</div>
+      <div class="tool-card-desc">Identifies hash types by length and cracks them via wordlist. Teaches: hash formats, dictionary attacks.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type blue">BLUE TEAM</div>
+      <div class="tool-card-name">Port Honeypot</div>
+      <div class="tool-card-desc">Listens on a fake port and logs anything that connects. Teaches: deception, attacker detection.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type blue">BLUE TEAM</div>
+      <div class="tool-card-name">ARP Spoof Detector</div>
+      <div class="tool-card-desc">Watches ARP traffic and flags IP/MAC conflicts. Teaches: ARP protocol, MITM attack detection.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-type ai">AI ASSISTANT</div>
+      <div class="tool-card-name">BRG</div>
+      <div class="tool-card-desc">Local cybersecurity AI running dolphin-mistral via Ollama. No internet. No cloud. Fully owned. Teaches: local AI deployment.</div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- WHY -->
+<section id="why">
+  <div class="section-label">[03] Why GN-SEC</div>
+  <h2 class="section-title">Hard questions. Honest answers.</h2>
+  <p class="section-body">
+    We've thought through the hard objections. Here's where GN-SEC actually stands.
+  </p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-q">"Why not just use Metasploit or Burp Suite?"</div>
+      <div class="why-a">Those tools are powerful but opaque. GN-SEC's port scanner is 30 lines you can read in five minutes. Metasploit's is thousands of lines across a framework you'd need weeks to understand. The goal isn't capability — it's comprehension.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-q">"Why not just use Claude or ChatGPT for the AI?"</div>
+      <div class="why-a">BRG runs entirely on your device. When you're practicing on intentionally vulnerable systems, you don't want to send that traffic to a third party cloud API. More importantly, BRG is a tool you can read, configure, and modify — not a black box service you consume.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-q">"Why download instead of just using a website?"</div>
+      <div class="why-a">Security tools that run in a browser are fundamentally limited — you can't craft raw packets, capture live network traffic, or do low-level operations from a web page. The download isn't a compromise, it's a technical requirement of what GN-SEC actually does.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-q">"Why build it on a Raspberry Pi?"</div>
+      <div class="why-a">The philosophy of ownership extends to the hardware. You didn't just write the tools — you built the machine that runs them. That's total ownership, from the hardware up through every line of code. A $150 dedicated security workstation you built yourself is more meaningful than running scripts on a general-purpose laptop.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-q">"Why would a student use this over TryHackMe?"</div>
+      <div class="why-a">TryHackMe teaches you to use tools on their infrastructure. GN-SEC teaches you how tools work by having you own them. When you break something in GN-SEC, you fix it — because you wrote it. That's a different class of learning.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-q">"Is this novel?"</div>
+      <div class="why-a">The software side alone — no. Local AI plus security tools exists. What's different is the combination: purpose-built hardware, intentionally minimal and readable code, educational framing, and total ownership of every layer. And it was built by a college student in two months. That's the proof of concept.</div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- STACK -->
+<section>
+  <div class="section-label">[04] How It's Built</div>
+  <h2 class="section-title">One platform. Every layer by hand.</h2>
+  <p class="section-body">Built on a Raspberry Pi 400 running Kali Linux, with a Flask backend, vanilla JS frontend, and Ollama running locally for AI inference.</p>
+  <div class="stack-rows">
+    <div class="stack-row"><div class="stack-label">HARDWARE</div><div class="stack-detail">Raspberry Pi 400 · Alfa AWUS036ACM · GL.iNet Mango travel router · Kali Linux · Energizer 10,000mAh power bank</div></div>
+    <div class="stack-row"><div class="stack-label">LANGUAGES</div><div class="stack-detail">Python (tools + backend) · C (performance-critical tools) · JavaScript (dashboard frontend)</div></div>
+    <div class="stack-row"><div class="stack-label">BACKEND</div><div class="stack-detail">Flask · custom REST API · sys.path tool loading · Ollama local inference</div></div>
+    <div class="stack-row"><div class="stack-label">FRONTEND</div><div class="stack-detail">Vanilla JS · HTML/CSS · terminal-style dashboard · no frameworks</div></div>
+    <div class="stack-row"><div class="stack-label">AI</div><div class="stack-detail">dolphin-mistral via Ollama · fully local · no API calls · no data leaves the device</div></div>
+    <div class="stack-row"><div class="stack-label">DEPLOYMENT</div><div class="stack-detail">start.sh auto-setup script · requirements.txt · systemd autolaunch on Pi boot</div></div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="download-box">
+    <div class="section-label" style="text-align:center; margin-bottom:1rem;">[05] Get GN-SEC</div>
+    <h2>Run it in 3 steps.</h2>
+    <p>Requires Python 3, pip, and Ollama installed. Works on Linux and macOS. Designed for Kali Linux on a Raspberry Pi.</p>
+    <div class="download-steps">
+      <div class="download-step"><span class="step-num">01</span> Clone the repo: <code>git clone https://github.com/gelnn763/GN-SEC</code></div>
+      <div class="download-step"><span class="step-num">02</span> Pull BRG: <code>ollama pull dolphin-mistral</code></div>
+      <div class="download-step"><span class="step-num">03</span> Launch: <code>./start.sh</code></div>
+    </div>
+    <a href="https://github.com/gelnn763/GN-SEC" target="_blank" class="btn-primary">View on GitHub →</a>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <p>GN-SEC by GlennCo &nbsp;·&nbsp; Built by Glenn Noland &nbsp;·&nbsp; University of Chicago</p>
+  <p style="margin-top:0.5rem;"><a href="https://github.com/gelnn763/GN-SEC">github.com/gelnn763/GN-SEC</a></p>
+</footer>
+ 
+</body>
+</html>
+ 
